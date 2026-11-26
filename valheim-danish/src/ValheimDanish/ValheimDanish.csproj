@@ -1,0 +1,48 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <AssemblyName>ValheimDanish</AssemblyName>
+    <RootNamespace>ValheimDanish</RootNamespace>
+    <GenerateModVersion>true</GenerateModVersion>
+    <LangVersion>latest</LangVersion>
+    <DebugType>embedded</DebugType>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <AssemblyTitle>Valheim Danish</AssemblyTitle>
+    <Description>Fills in and corrects Valheim's Danish translation.</Description>
+    <NoWarn>$(NoWarn);CS0649;MSB3277</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+    <PackageReference Include="BepInEx.Core" Version="5.4.21" PrivateAssets="all" />
+    <PackageReference Include="HarmonyX" Version="2.10.2" PrivateAssets="all" />
+    <PackageReference Include="BepInEx.AssemblyPublicizer.MSBuild" Version="0.4.2" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="assembly_guiutils" Publicize="true" Private="false">
+      <HintPath>$(ValheimManaged)/assembly_guiutils.dll</HintPath>
+    </Reference>
+    <Reference Include="assembly_utils" Publicize="true" Private="false">
+      <HintPath>$(ValheimManaged)/assembly_utils.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine" Private="false">
+      <HintPath>$(ValheimManaged)/UnityEngine.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule" Private="false">
+      <HintPath>$(ValheimManaged)/UnityEngine.CoreModule.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="../../Danish.csv" LogicalName="Danish.csv" />
+  </ItemGroup>
+
+  <Target Name="DeployToPlugins" AfterTargets="Build" Condition="'$(VALHEIM_PLUGINS)' != ''">
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(VALHEIM_PLUGINS)" />
+    <Message Importance="high" Text="Deployed $(TargetFileName) to $(VALHEIM_PLUGINS)" />
+  </Target>
+
+</Project>
